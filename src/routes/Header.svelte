@@ -15,7 +15,7 @@
 		<div class="logo-section">
 			<a href="/" class="logo">
 				<span class="logo-text"
-					>A<span class="kit">R</span></span
+					>Abdul<span class="kit">Rehman</span></span
 				>
 			</a>
 		</div>
