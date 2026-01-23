@@ -4,19 +4,7 @@
 	--column-width: 80rem;
 	--gutter-width: 2.5rem;
 
-	/* Sage Palette (Dark) */
-	--color-bg: #020202;
-	--color-surface: #0a0a0a;
-	--color-primary: #9cb167;
-	--color-primary-glow: rgba(156, 177, 103, 0.15);
-	--color-text: #f8faf8;
-	--color-text-dim: #8ba18b;
-	--color-border: rgba(255, 255, 255, 0.1);
-	--header-bg: rgba(2, 2, 2, 0.8);
-	--pattern-fg: rgba(255, 255, 255, 0.05);
-}
-
-[data-theme='light'] {
+	/* Sage Palette (Light - Default) */
 	--color-bg: #ffffff;
 	--color-surface: #f9faf9;
 	--color-primary: #9cb167;
@@ -26,6 +14,18 @@
 	--color-border: rgba(0, 0, 0, 0.08);
 	--header-bg: rgba(255, 255, 255, 0.8);
 	--pattern-fg: rgba(0, 0, 0, 0.05);
+}
+
+[data-theme='dark'] {
+	--color-bg: #020202;
+	--color-surface: #0a0a0a;
+	--color-primary: #9cb167;
+	--color-primary-glow: rgba(156, 177, 103, 0.15);
+	--color-text: #f8faf8;
+	--color-text-dim: #8ba18b;
+	--color-border: rgba(255, 255, 255, 0.1);
+	--header-bg: rgba(2, 2, 2, 0.8);
+	--pattern-fg: rgba(255, 255, 255, 0.05);
 }
 
 * {
@@ -144,5 +144,11 @@ button {
 	.tw-divider::before {
 		left: 0;
 		width: 100%;
+	}
+}
+
+@media (max-width: 640px) {
+	:root {
+		--gutter-width: 1rem;
 	}
 }

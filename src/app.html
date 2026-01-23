@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" href="%sveltekit.assets%/favicon.svg" />
@@ -7,6 +7,41 @@
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+		<script>
+			// Apply saved theme immediately to prevent flash
+			(function() {
+				const savedTheme = localStorage.getItem('theme');
+				if (savedTheme && savedTheme !== 'system') {
+					document.documentElement.setAttribute('data-theme', savedTheme);
+				} else if (savedTheme === 'system') {
+					const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+					document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+				}
+			})();
+
+			// Prevent browser from restoring scroll position - always start at top
+			if ('scrollRestoration' in history) {
+				history.scrollRestoration = 'manual';
+			}
+			
+			// Force scroll to top
+			function scrollToTop() {
+				if (!window.location.hash) {
+					document.documentElement.scrollTop = 0;
+					document.body.scrollTop = 0;
+					window.scrollTo(0, 0);
+				}
+			}
+			
+			// Run immediately
+			scrollToTop();
+			
+			// Run on DOMContentLoaded
+			document.addEventListener('DOMContentLoaded', scrollToTop);
+			
+			// Run on load (after all resources)
+			window.addEventListener('load', scrollToTop);
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

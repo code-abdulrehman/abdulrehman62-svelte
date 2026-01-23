@@ -66,7 +66,7 @@
 </svelte:head>
 
 <!-- Hero Section -->
-<section id="home" class="hero tw-divider">
+<section id="home" class="hero">
 	<div class="hero-badge">{portfolio.title}</div>
 
 	<h1 class="hero-title">
@@ -642,13 +642,13 @@
 	}
 
 	.project-window {
-		background: rgba(0, 0, 0, 0.05);
+		background: rgba(0, 0, 0, 0.03);
 		padding: 0.5rem;
 		border: 1px solid var(--color-border);
 	}
 
 	:global([data-theme="dark"]) .project-window {
-		background: rgba(255, 255, 255, 0.1);
+		background: rgba(255, 255, 255, 0.05);
 	}
 
 	.window-header {
@@ -656,12 +656,12 @@
 		align-items: center;
 		gap: 0.5rem;
 		padding: 0.5rem;
-		background: #000;
+		background: #1a1a1a;
 		border: 1px solid rgba(255, 255, 255, 0.1);
 	}
 
-	:global([data-theme="light"]) .window-header {
-		background: #1a1a1a;
+	:global([data-theme="dark"]) .window-header {
+		background: #000;
 	}
 
 	.window-dots {
@@ -862,7 +862,7 @@
 
 	.certs-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr));
 		gap: 1.5rem;
 	}
 
@@ -1058,11 +1058,36 @@
 
 	@media (max-width: 640px) {
 		.typing-text {
-			min-width: 200px;
+			min-width: 150px;
+		}
+		.hero {
+			padding: 5rem 1rem 4rem;
+		}
+		.hero-title {
+			font-size: clamp(1.75rem, 8vw, 3rem);
+		}
+		.hero-description {
+			font-size: 1rem;
 		}
 		.hero-cta {
 			flex-direction: column;
 			width: 100%;
+		}
+		.btn-plus,
+		.btn-secondary {
+			width: 100%;
+			text-align: center;
+			justify-content: center;
+		}
+		.about,
+		.showcase,
+		.experience,
+		.certifications,
+		.contact {
+			padding: 3rem 1rem;
+		}
+		.section-title {
+			font-size: 1.75rem;
 		}
 		.exp-header {
 			flex-direction: column;
@@ -1071,15 +1096,52 @@
 		.exp-meta {
 			text-align: left;
 		}
+		.exp-card {
+			padding: 1.25rem;
+		}
 		.timeline-item {
-			grid-template-columns: 2rem 1fr;
-			gap: 1rem;
+			grid-template-columns: 1.5rem 1fr;
+			gap: 0.75rem;
+		}
+		.cert-header {
+			flex-direction: column;
+			gap: 0.5rem;
+		}
+		.cert-card {
+			padding: 1rem;
+		}
+		.contact-link {
+			padding: 0.75rem 1rem;
+			font-size: 0.875rem;
 		}
 		.scroll-top {
 			bottom: 1rem;
 			right: 1rem;
 			width: 2.5rem;
 			height: 2.5rem;
+		}
+		.footer {
+			padding: 2rem 1rem 5rem;
+		}
+		.window-content {
+			height: 250px;
+		}
+	}
+
+	@media (max-width: 400px) {
+		.hero-badge {
+			font-size: 0.65rem;
+			padding: 0.375rem 0.75rem;
+		}
+		.hero-title {
+			font-size: 1.5rem;
+		}
+		.typing-text {
+			min-width: 120px;
+		}
+		.skill-badge {
+			padding: 0.5rem 0.75rem;
+			font-size: 0.75rem;
 		}
 	}
 </style>

@@ -1,11 +1,11 @@
 <script lang="ts">
     import { onMount } from "svelte";
 
-    let currentTheme = $state("system");
+    let currentTheme = $state("light");
 
     onMount(() => {
-        // Load saved theme from localStorage or use system default
-        const savedTheme = localStorage.getItem("theme") || "system";
+        // Load saved theme from localStorage or default to light
+        const savedTheme = localStorage.getItem("theme") || "light";
         setTheme(savedTheme);
     });
 
@@ -136,11 +136,11 @@
         display: inline-grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 0.125rem;
-        background: rgba(0, 0, 0, 0.05);
+        background: rgba(0, 0, 0, 0.06);
         padding: 0.1875rem;
     }
 
-    [data-theme="dark"] .theme-switcher {
+    :global([data-theme="dark"]) .theme-switcher {
         background: rgba(255, 255, 255, 0.1);
     }
 
@@ -161,10 +161,10 @@
 
     .theme-btn.active {
         background: var(--color-bg);
-        box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05);
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
     }
 
-    [data-theme="dark"] .theme-btn.active {
+    :global([data-theme="dark"]) .theme-btn.active {
         background: rgba(255, 255, 255, 0.1);
         box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1);
     }
