@@ -40,12 +40,31 @@
 			document.addEventListener('DOMContentLoaded', scrollToTop);
 			
 			// Run on load (after all resources)
-			window.addEventListener('load', scrollToTop);
+			window.addEventListener('load', function() {
+				scrollToTop();
+				// Keep forcing scroll to top for a short period to override any late scrolls
+				var count = 0;
+				var interval = setInterval(function() {
+					scrollToTop();
+					count++;
+					if (count >= 10) clearInterval(interval);
+				}, 100);
+			});
 		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
+		<div id="top-anchor" style="position: absolute; top: 0; left: 0; height: 0; width: 0;"></div>
 		<div style="display: contents">%sveltekit.body%</div>
+		<script>
+			// Final fallback - scroll to top anchor after everything loads
+			window.addEventListener('load', function() {
+				var topAnchor = document.getElementById('top-anchor');
+				if (topAnchor && !window.location.hash) {
+					topAnchor.scrollIntoView({ behavior: 'instant', block: 'start' });
+				}
+			});
+		</script>
 	</body>
 </html>
 

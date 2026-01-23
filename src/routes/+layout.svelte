@@ -9,9 +9,14 @@
 	// Ensure page starts at top on initial load
 	onMount(() => {
 		if (!window.location.hash) {
-			setTimeout(() => {
-				window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-			}, 0);
+			// Immediate scroll
+			window.scrollTo(0, 0);
+			
+			// Delayed scrolls to override any late content loads
+			setTimeout(() => window.scrollTo(0, 0), 0);
+			setTimeout(() => window.scrollTo(0, 0), 50);
+			setTimeout(() => window.scrollTo(0, 0), 100);
+			setTimeout(() => window.scrollTo(0, 0), 200);
 		}
 	});
 

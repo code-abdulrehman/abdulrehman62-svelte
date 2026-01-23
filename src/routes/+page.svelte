@@ -13,8 +13,32 @@
 		showAllProjects ? portfolio.projects : portfolio.projects.slice(0, 4),
 	);
 
+	// Force scroll to top on page load
+	function forceScrollToTop() {
+		if (!window.location.hash) {
+			window.scrollTo(0, 0);
+			document.documentElement.scrollTop = 0;
+			document.body.scrollTop = 0;
+			
+			// Also scroll the hero section into view
+			const heroSection = document.getElementById('home');
+			if (heroSection) {
+				heroSection.scrollIntoView({ behavior: 'instant', block: 'start' });
+			}
+		}
+	}
+
 	// Typing animation
 	onMount(() => {
+		// Immediately scroll to top
+		forceScrollToTop();
+		
+		// Keep forcing scroll for a bit to override any late content
+		const intervals = [0, 50, 100, 200, 300, 500, 1000];
+		intervals.forEach(delay => {
+			setTimeout(forceScrollToTop, delay);
+		});
+
 		let charIndex = 0;
 		let currentTextIndex = 0;
 		let isDeleting = false;
@@ -188,6 +212,8 @@
 							title={project.name}
 							frameborder="0"
 							scrolling="no"
+							tabindex="-1"
+							loading="lazy"
 						></iframe>
 						<div class="preview-overlay">
 							<svg
@@ -408,6 +434,7 @@
 	.hero {
 		padding: 8rem 2rem 6rem;
 		text-align: center;
+		scroll-margin-top: 0;
 	}
 
 	.hero-badge {
